@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: "mysecretpassword"
+    ports:
+      - 5432:5432
+
+  app:
+    build:
+      context: ./
+    container_name: app
+    restart: always
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: "postgresql://postgres:mysecretpassword@postgres:5432/postgres?schema=public"
+    ports:
+      - 3000:3000
+    links:
+      - postgres
